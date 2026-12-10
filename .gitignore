@@ -1,6 +1,5 @@
 # data mentah NESO (unduh dari portal NESO)
 demanddata_*.csv
-pembersihan/NESO_ND_Harian_2019_2026_Bersih.csv
 # berkas sementara
 __pycache__/
 .ipynb_checkpoints/

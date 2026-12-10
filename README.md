@@ -6,14 +6,18 @@ dengan model hybrid SARIMA-GRU (Zhang, 2003), beserta model SARIMA dan GRU tungg
 ## Data
 
 - Sumber: NESO, *Historic Demand Data* (https://www.neso.energy/data-portal/historic-demand-data).
-- Data bersih harian 1 Jan 2019 s.d. 31 Okt 2026: https://github.com/rifahannabilah11-art/data
+- `data/ND_Harian_Penelitian_2019-01-01_2026-09-30.csv`: data penelitian (2.830 hari) untuk membangun model.
+- `data/ND_Harian_Aktual_Oktober_2026.csv`: data aktual 1 s.d. 31 Oktober 2026 (31 hari), hanya dipakai
+  sebagai pembanding forecast dan baru dibaca setelah forecast dibuat.
+- Kedua file dihasilkan notebook `pembersihan/` dari file mentah setengah jam-an dengan langkah yang sama.
 - Pembagian: train 80% (1 Jan 2019 s.d. 13 Mar 2025), test 20% (14 Mar 2025 s.d. 30 Sep 2026),
-  forecast 1 s.d. 31 Oktober 2026 dibandingkan dengan data aktual.
+  forecast 1 s.d. 31 Oktober 2026 dari data s.d. 30 Sep 2026.
 
 ## Struktur
 
 | Folder | Isi |
 |---|---|
+| `data/` | Data harian bersih: data penelitian dan data aktual Oktober 2026 |
 | `pembersihan/` | Pembersihan data setengah jam-an NESO dan agregasi harian |
 | `sarima/` | SARIMA(2,0,2)(1,1,1)7 + Fourier K = 10 pada log ND |
 | `gru/` | GRU dengan lag ND dan fitur kalender |
@@ -36,7 +40,8 @@ Google Colab: unggah seluruh isi repositori ke `My Drive/skripsi_neso/`, buka no
 lalu pilih *Runtime > Run all*. Sel pertama setiap notebook menyambungkan Google Drive secara otomatis.
 
 Urutan: `sarima`, `gru`, `hybrid`, lalu `perbandingan` (membaca hasil ketiga notebook sebelumnya).
-Notebook `pembersihan` membutuhkan file mentah `demanddata_2017-2026.csv` dari portal NESO.
+Notebook `pembersihan` membutuhkan file mentah `demanddata_2017-2026.csv` dari portal NESO dan menulis
+kedua file di `data/`. File di `data/` sudah tersedia, jadi notebook ini tidak wajib dijalankan ulang.
 
 ## Hasil (MAPE, %)
 
