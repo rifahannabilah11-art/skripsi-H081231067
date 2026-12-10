@@ -1,0 +1,50 @@
+{
+  "sarima": {
+    "order": [
+      2,
+      0,
+      2
+    ],
+    "seasonal_order": [
+      1,
+      1,
+      1,
+      7
+    ],
+    "K_fourier": 10,
+    "transformasi": "log",
+    "balik": "exp(mu + sigma_h^2/2), koreksi bias log-normal"
+  },
+  "gru": {
+    "cfg": {
+      "L": 14,
+      "unit": 16,
+      "lapis": 2,
+      "dropout": 0.0,
+      "lr": 0.001,
+      "batch": 32
+    },
+    "n_epoch": 22,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_fitur": 15,
+    "fitur": "lag residual z + Fourier mingguan (3) + tahunan (3) + dummy libur + dummy natal"
+  },
+  "scaler_residual_train": {
+    "log": false,
+    "mu": -89.97821119149471,
+    "sd": 1181.6969974875828
+  },
+  "train_akhir": "2025-03-13",
+  "scaler_residual_full": {
+    "log": false,
+    "mu": -71.92824193212229,
+    "sd": 1188.6176476442986
+  },
+  "catatan": "model/gru_residual_train_seed*.pt = evaluasi test; model/gru_residual_full_seed*.pt = forecast Okt 2026 (data s.d. 2026-09-30)"
+}
