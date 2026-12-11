@@ -21,7 +21,7 @@ dengan model hybrid SARIMA-GRU (Zhang, 2003), beserta model SARIMA dan GRU tungg
 | `pembersihan/` | Pembersihan data setengah jam-an NESO dan agregasi harian |
 | `sarima/` | SARIMA(2,0,2)(1,1,1)7 + Fourier K = 10 pada log ND |
 | `gru/` | GRU dengan lag ND dan fitur kalender |
-| `hybrid/` | Hybrid SARIMA-GRU: SARIMA + GRU pada residual |
+| `hybrid/` | Hybrid SARIMA-GRU: SARIMA + GRU pada residual, dan analisis risiko kesalahan ramalan (bagian 7, hasil di `hasil_risiko/`) |
 | `perbandingan/` | Perbandingan ketiga model dan uji Diebold-Mariano |
 
 Setiap folder berisi satu notebook dan folder `hasil_*` (metrik, forecast, grafik). Folder `cache/` dan `model/`
@@ -50,3 +50,14 @@ kedua file di `data/`. File di `data/` sudah tersedia, jadi notebook ini tidak w
 | SARIMA | 3,41 | 3,82 | 4,99 | 4,30 |
 | GRU | 3,15 | 3,79 | 5,42 | 4,83 |
 | Hybrid SARIMA-GRU | 2,95 | 3,58 | 4,92 | 4,27 |
+
+## Analisis risiko kesalahan ramalan (notebook `hybrid`, bagian 7)
+
+Galat e = aktual - ramalan. e > 0 berarti underforecast (pasokan kurang), e < 0 overforecast (pasokan berlebih).
+
+- Data test: galat ramalan satu langkah (566 hari). Oktober 2026: galat ramalan 31 hari dari 30 Sep 2026.
+- VaR dan Expected Shortfall 95% dan 99% untuk kedua arah, dipisah menurut hari biasa, libur/Natal,
+  musim dingin (Des-Feb), dan Mar-Nov.
+- Interval prediksi 80% dan 95%. Test: kuantil empiris galat satu langkah periode validasi.
+  Oktober 2026: simulasi jalur hybrid + moving block bootstrap (blok 7 hari, 2.000 jalur).
+- Backtesting interval dan VaR dengan uji Kupiec (1995) dan Christoffersen (1998).
