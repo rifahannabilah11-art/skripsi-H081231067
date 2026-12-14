@@ -55,10 +55,9 @@ kedua file di `data/`. File di `data/` sudah tersedia, jadi notebook ini tidak w
 
 Galat e = aktual - ramalan. e > 0 berarti underforecast (pasokan kurang), e < 0 overforecast (pasokan berlebih).
 
-- Data test: galat ramalan satu langkah (566 hari). Oktober 2026: galat ramalan 31 hari dari 30 Sep 2026.
-- VaR dan Expected Shortfall 95% dan 99% untuk kedua arah, dipisah menurut hari biasa, libur/Natal,
-  musim dingin (Des-Feb), dan Mar-Nov.
-- Interval prediksi 80% dan 95%. Test: kuantil empiris galat satu langkah, diperbarui setiap hari
-  (galat validasi + galat test s.d. hari sebelumnya); versi statis (galat validasi saja) sebagai pembanding.
-  Oktober 2026: simulasi jalur hybrid + moving block bootstrap (blok 7 hari, 2.000 jalur).
-- Backtesting interval dan VaR dengan uji Kupiec (1995) dan Christoffersen (1998).
+- Data test: galat ramalan satu langkah (566 hari).
+- VaR dan Expected Shortfall 95% dan 99% untuk kedua arah (seluruh hari, musim dingin Des-Feb, Mar-Nov),
+  ditaksir dengan statistik terurut Acerbi & Tasche (2002): w = floor(n(1-p)), VaR = kerugian terbesar ke-w,
+  ES = rata-rata w kerugian terbesar.
+- Batas VaR harian (simulasi historis): ramalan + kuantil galat satu langkah yang diketahui s.d. hari sebelumnya
+  (galat validasi + galat test sebelumnya), lalu backtesting dengan uji Kupiec (1995) dan Christoffersen (1998).
