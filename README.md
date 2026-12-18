@@ -1,65 +1,102 @@
 # Peramalan Permintaan Listrik Harian di *Great Britain* Menggunakan Model *Hybrid* SARIMA-GRU dan Analisis Risiko Kesalahan Ramalan
 
-Kode skripsi untuk meramal permintaan listrik nasional (*National Demand*, ND) harian Great Britain
-dengan model hybrid SARIMA-GRU (Zhang, 2003), beserta model SARIMA dan GRU tunggal sebagai pembanding.
+Repositori ini berisi kode skripsi untuk meramal permintaan listrik harian (*National Demand*, ND) di
+*Great Britain*. Model utamanya adalah hybrid SARIMA-GRU dengan pola Zhang (2003): SARIMA menangkap pola
+linear, lalu GRU mempelajari sisa (residual) yang belum tertangkap SARIMA. Model SARIMA dan GRU tunggal
+ikut dibangun sebagai pembanding.
+
+Setiap notebook ditulis untuk dibaca berurutan dari atas ke bawah. Sebelum setiap blok kode ada
+penjelasan singkat tentang apa yang dikerjakan dan alasannya. Sesudah hasil yang penting ada penjelasan
+cara membacanya.
 
 ## Data
 
 - Sumber: NESO, *Historic Demand Data* (https://www.neso.energy/data-portal/historic-demand-data).
-- `data/ND_Harian_Penelitian_2019-01-01_2026-09-30.csv`: data penelitian (2.830 hari) untuk membangun model.
-- `data/ND_Harian_Aktual_Oktober_2026.csv`: data aktual 1 s.d. 31 Oktober 2026 (31 hari), diunduh dan
-  dibersihkan setelah forecast dibuat; hanya dipakai sebagai pembanding forecast.
-- Kedua file dihasilkan dari file mentah per setengah jam dengan langkah pembersihan yang sama.
-- Pembagian: train 80% (1 Jan 2019 s.d. 13 Mar 2025), test 20% (14 Mar 2025 s.d. 30 Sep 2026),
-  forecast 1 s.d. 31 Oktober 2026 dari data s.d. 30 Sep 2026.
+- `data/ND_Harian_Penelitian_2019-01-01_2026-09-30.csv`: rata-rata ND harian selama 2.830 hari. Seluruh
+  model dibangun dari data ini.
+- `data/ND_Harian_Aktual_Oktober_2026.csv`: ND aktual 1 sampai 31 Oktober 2026. File ini baru dibaca
+  setelah ramalan Oktober selesai dibuat, dan hanya dipakai untuk menilai ramalan tersebut.
 
-## Struktur
+Pembagian data mengikuti urutan waktu:
+
+| Model | Train | Validation | Test |
+|---|---|---|---|
+| SARIMA | 80% (1 Jan 2019 s.d. 13 Mar 2025) | tidak ada | 20% (14 Mar 2025 s.d. 30 Sep 2026) |
+| GRU dan hybrid | 70% | 10% (bagian akhir train) | 20% (periode yang sama dengan SARIMA) |
+
+SARIMA tidak memerlukan data validation karena ordenya dipilih dengan AICc pada data train. GRU memerlukan
+data validation untuk memilih hyperparameter dan menentukan kapan pelatihan dihentikan. Data test ketiga
+model sama persis, sehingga hasilnya dapat dibandingkan secara adil.
+
+## Isi repositori
 
 | Folder | Isi |
 |---|---|
-| `data/` | Data harian bersih: data penelitian dan data aktual Oktober 2026 |
-| `pembersihan/` | Pembersihan data per setengah jam NESO dan agregasi harian (data penelitian; data aktual Oktober 2026 di notebook terpisah) |
-| `sarima/` | SARIMA(2,0,2)(1,1,1)7 + Fourier K = 10 pada log ND |
-| `gru/` | GRU dengan lag ND dan fitur kalender |
-| `hybrid/` | Hybrid SARIMA-GRU: SARIMA + GRU pada residual, dan analisis risiko kesalahan ramalan (bagian 7, hasil di `hasil_risiko/`) |
+| `data/` | Data harian yang sudah bersih |
+| `pembersihan/` | Cara data mentah per setengah jam dari NESO dibersihkan dan dirata-ratakan menjadi data harian |
+| `sarima/` | SARIMA(2,0,2)(1,1,1)<sub>7</sub> + Fourier K = 10 pada log ND. Orde dipilih lewat *grid search* 36 kombinasi (`grid_search_orde.csv`), dan K dipilih lewat `pencarian_K.csv` |
+| `gru/` | GRU tunggal dengan input ND beberapa hari sebelumnya dan fitur kalender |
+| `hybrid/` | Hybrid SARIMA-GRU, ditambah analisis risiko kesalahan ramalan (hasilnya di `hasil_risiko/`) |
 | `perbandingan/` | Perbandingan ketiga model dan uji Diebold-Mariano |
 
-Setiap folder berisi satu notebook dan folder `hasil_*` (metrik, forecast, grafik). Folder `cache/` dan `model/`
-menyimpan model yang sudah dilatih, sehingga notebook dapat dijalankan ulang tanpa melatih ulang.
+Setiap folder model berisi satu notebook dan satu folder `hasil_*` untuk tabel serta grafik. Folder
+`cache/` dan `model/` menyimpan model yang sudah dilatih. Dengan begitu, notebook GRU dan hybrid dapat
+dijalankan ulang dalam beberapa menit tanpa melatih ulang dari awal.
 
 ## Cara menjalankan
 
-Lokal:
+Jalankan notebook dengan urutan ini: `sarima`, `gru`, `hybrid`, lalu `perbandingan`. Notebook
+`perbandingan` membaca hasil dari ketiga notebook sebelumnya, jadi harus dijalankan paling akhir.
+
+**Google Colab.** Susunan folder di Google Drive harus sama dengan repositori ini. Folder `data/` harus
+sejajar dengan folder notebook:
+
+```
+MyDrive/
+└── skripsi_neso/
+    ├── data/
+    ├── sarima/
+    ├── gru/
+    ├── hybrid/
+    └── perbandingan/
+```
+
+Buka notebook dengan Colab, lalu pilih *Runtime > Run all*. Sel pertama akan meminta izin akses Google
+Drive. Jika folder `data/` tidak berada di tempat yang benar, sel pertama langsung menampilkan peringatan.
+
+**Komputer sendiri.**
 
 ```bash
 pip install -r requirements.txt
 jupyter notebook
 ```
 
-Google Colab: unggah seluruh isi repositori ke `My Drive/skripsi_neso/`, buka notebook dengan Colab,
-lalu pilih *Runtime > Run all*. Sel pertama setiap notebook menyambungkan Google Drive secara otomatis.
-
-Urutan: `sarima`, `gru`, `hybrid`, lalu `perbandingan` (membaca hasil ketiga notebook sebelumnya).
-Notebook `pembersihan/Pembersihan_Data_NESO.ipynb` membutuhkan file mentah `demanddata_2019-2026.csv`
-(1 Jan 2019 s.d. 30 Sep 2026) dari portal NESO. Notebook `pembersihan/Pembersihan_Data_Aktual_Oktober_2026.ipynb`
-dijalankan setelah forecast dibuat, dengan file mentah `demanddata_oktober_2026.csv`. File di `data/` sudah
-tersedia, jadi kedua notebook ini tidak wajib dijalankan ulang.
+Kedua notebook di `pembersihan/` membutuhkan file mentah dari portal NESO. Notebook data penelitian
+memakai `demanddata_2019-2026.csv`, dan notebook data Oktober memakai `demanddata_oktober_2026.csv`.
+Kedua file itu tidak disertakan dalam repositori. Hasil bersihnya sudah tersedia di `data/`, jadi
+notebook pembersihan tidak perlu dijalankan ulang.
 
 ## Hasil (MAPE, %)
 
-| Model | Train | Test 1 langkah | Test rolling 31 hari | Forecast Okt 2026 |
-|---|---|---|---|---|
-| SARIMA | 3,41 | 3,82 | 4,99 | 4,30 |
-| GRU | 3,15 | 3,79 | 5,42 | 4,83 |
-| Hybrid SARIMA-GRU | 2,95 | 3,58 | 4,92 | 4,27 |
+| Model | Train | Test (1 langkah) | Oktober 2026 (31 hari) |
+|---|---|---|---|
+| SARIMA | 3,41 | 3,82 | 4,30 |
+| GRU | 3,15 | 3,79 | 4,83 |
+| Hybrid SARIMA-GRU | 2,95 | 3,58 | 4,27 |
 
-## Analisis risiko kesalahan ramalan (notebook `hybrid`, bagian 7)
+*Test (1 langkah)* berarti setiap hari diramal memakai data aktual sampai hari sebelumnya.
+*Oktober 2026* berarti ramalan 31 hari sekaligus, dibuat dari data sampai 30 September 2026.
 
-Galat e = aktual - ramalan. e > 0 berarti underforecast (pasokan kurang), e < 0 overforecast (pasokan berlebih).
+## Analisis risiko kesalahan ramalan
 
-- Data test: galat ramalan satu langkah (566 hari).
-- VaR dan Expected Shortfall 95% dan 99% untuk kedua arah (seluruh hari, musim dingin Des-Feb, Mar-Nov),
-  ditaksir dengan statistik terurut Acerbi & Tasche (2002): w = floor(n(1-p)), VaR = kerugian terbesar ke-w,
-  ES = rata-rata w kerugian terbesar.
-- Batas VaR harian (simulasi historis): ramalan + kuantil galat satu langkah yang diketahui s.d. hari sebelumnya
-  (galat validasi + galat test sebelumnya), lalu backtesting dengan uji Kupiec (1995) dan Christoffersen (1998).
+Bagian ini ada di notebook `hybrid`. Galat dihitung sebagai e = aktual - ramalan. Nilai e positif
+berarti *underforecast* (ramalan terlalu rendah, sehingga pasokan berisiko kurang). Nilai e negatif
+berarti *overforecast* (ramalan terlalu tinggi, sehingga pasokan berlebih).
+
+- Galat yang dianalisis adalah galat ramalan 1 langkah pada data test (566 hari).
+- VaR dan Expected Shortfall (ES) 95% dan 99% dihitung untuk kedua arah, pada seluruh hari, musim
+  dingin (Desember sampai Februari), dan Maret sampai November. Penaksirnya statistik terurut menurut
+  Acerbi & Tasche (2002): w = floor(n(1 - p)), VaR adalah kerugian terbesar ke-w, dan ES adalah rata-rata
+  w kerugian terbesar.
+- Batas VaR harian dihitung dari galat yang sudah diketahui sampai hari sebelumnya. Batas ini kemudian
+  diuji dengan uji Kupiec (1995) dan uji Christoffersen (1998).
