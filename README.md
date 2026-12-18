@@ -87,6 +87,12 @@ notebook pembersihan tidak perlu dijalankan ulang.
 *Test (1 langkah)* berarti setiap hari diramal memakai data aktual sampai hari sebelumnya.
 *Oktober 2026* berarti ramalan 31 hari sekaligus, dibuat dari data sampai 30 September 2026.
 
+Sebagai evaluasi tambahan (tidak dipakai di naskah), ramalan 31 hari juga diuji secara bergulir di
+seluruh data test: setiap awal bulan model meramal sampai akhir bulan itu. MAPE-nya SARIMA 4,99%,
+GRU 5,42%, dan hybrid 4,92%. Pada ramalan sebulan ke depan ini, hybrid setara dengan SARIMA
+(uji Diebold-Mariano tidak signifikan). Rinciannya ada di bagian akhir setiap notebook dan di
+notebook `perbandingan`.
+
 ## Analisis risiko kesalahan ramalan
 
 Bagian ini ada di notebook `hybrid`. Galat dihitung sebagai e = aktual - ramalan. Nilai e positif
