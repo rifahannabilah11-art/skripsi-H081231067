@@ -61,8 +61,14 @@ MyDrive/
     └── perbandingan/
 ```
 
-Buka notebook dengan Colab, lalu pilih *Runtime > Run all*. Sel pertama akan meminta izin akses Google
-Drive. Jika folder `data/` tidak berada di tempat yang benar, sel pertama langsung menampilkan peringatan.
+Buka notebook dengan Colab, lalu pilih *Runtime > Run all*. Pada percobaan pertama, sel pertama memeriksa
+versi paket. Jika versinya berbeda dari versi saat penelitian (`requirements.txt`), versi yang sama dipasang
+otomatis dan *runtime* dimulai ulang. Setelah itu pilih *Runtime > Run all* sekali lagi. Langkah ini perlu
+karena versi paket bawaan Colab bisa membuat angka hasil sedikit berbeda dari naskah. Peringatan pip tentang
+`google-colab` atau `numba` boleh diabaikan.
+
+Sel pertama juga meminta izin akses Google Drive. Jika folder `data/` tidak berada di tempat yang benar,
+sel pertama langsung menampilkan peringatan.
 
 **Komputer sendiri.**
 
