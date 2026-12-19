@@ -1,7 +1,7 @@
 Model A,Model B,Kerugian,DM*,p (dua sisi),Kesimpulan (α = 5%)
-Hybrid SARIMA-GRU,SARIMA,kuadrat,-0.9697290235668969,0.33259651408890867,tidak berbeda signifikan
-Hybrid SARIMA-GRU,SARIMA,absolut,-0.6291686996733529,0.5294929171671139,tidak berbeda signifikan
-Hybrid SARIMA-GRU,GRU,kuadrat,-2.0423635332461365,0.04157917501834704,beda signifikan: Hybrid SARIMA-GRU lebih akurat
-Hybrid SARIMA-GRU,GRU,absolut,-1.6690714843399683,0.09565717676994921,tidak berbeda signifikan
-SARIMA,GRU,kuadrat,-1.7362314438482322,0.08306802872036168,tidak berbeda signifikan
-SARIMA,GRU,absolut,-1.5257228929137312,0.1276384478618906,tidak berbeda signifikan
+Hybrid SARIMA-GRU,SARIMA,kuadrat,-0.9697290524816975,0.33259649968511085,tidak berbeda signifikan
+Hybrid SARIMA-GRU,SARIMA,absolut,-0.629168766312997,0.5294928735757831,tidak berbeda signifikan
+Hybrid SARIMA-GRU,GRU,kuadrat,-2.042364195320966,0.041579109160209356,beda signifikan: Hybrid SARIMA-GRU lebih akurat
+Hybrid SARIMA-GRU,GRU,absolut,-1.669072059490127,0.09565706274007542,tidak berbeda signifikan
+SARIMA,GRU,kuadrat,-1.736232679454617,0.08306781013459726,tidak berbeda signifikan
+SARIMA,GRU,absolut,-1.5257236118657624,0.12763826875542209,tidak berbeda signifikan
