@@ -6,8 +6,10 @@ linear, lalu GRU mempelajari sisa (residual) yang belum tertangkap SARIMA. Model
 ikut dibangun sebagai pembanding.
 
 Setiap notebook dijalankan berurutan dari atas ke bawah. Konfigurasi (path, proporsi data, orde,
-ruang hyperparameter, seed) dikumpulkan di sel awal, fungsi pendukung didokumentasikan dengan docstring
-format NumPy, dan setiap tahap analisis dipisahkan dengan judul bagian.
+ruang hyperparameter, seed) dikumpulkan di sel awal. Langkah analisis dibungkus dalam fungsi dan kelas
+kecil yang menerima semua masukannya lewat parameter (tanpa variabel global di dalam fungsi), dilengkapi
+anotasi tipe dan docstring format Google. Kode mengikuti PEP 8 (diperiksa dengan flake8, pep8-naming,
+dan flake8-docstrings; panjang baris 79 karakter).
 
 ## Data
 
