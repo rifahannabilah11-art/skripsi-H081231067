@@ -5,9 +5,9 @@ Repositori ini berisi kode skripsi untuk meramal permintaan listrik harian (*Nat
 linear, lalu GRU mempelajari sisa (residual) yang belum tertangkap SARIMA. Model SARIMA dan GRU tunggal
 ikut dibangun sebagai pembanding.
 
-Setiap notebook ditulis untuk dibaca berurutan dari atas ke bawah. Sebelum setiap blok kode ada
-penjelasan singkat tentang apa yang dikerjakan dan alasannya. Sesudah hasil yang penting ada penjelasan
-cara membacanya.
+Setiap notebook dijalankan berurutan dari atas ke bawah. Konfigurasi (path, proporsi data, orde,
+ruang hyperparameter, seed) dikumpulkan di sel awal, fungsi pendukung didokumentasikan dengan docstring
+format NumPy, dan setiap tahap analisis dipisahkan dengan judul bagian.
 
 ## Data
 
