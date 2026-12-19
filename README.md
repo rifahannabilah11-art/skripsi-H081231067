@@ -1,4 +1,4 @@
-# Peramalan Permintaan Listrik Harian di *Great Britain* Menggunakan Model *Hybrid* SARIMA-GRU dan Analisis Risiko Kesalahan Ramalan
+# Akurasi Model *Hybrid* SARIMA-GRU dalam Peramalan Permintaan Listrik Harian di *Great Britain* dan Analisis Risiko Kesalahan Ramalan
 
 Repositori ini berisi kode skripsi untuk meramal permintaan listrik harian (*National Demand*, ND) di
 *Great Britain*. Model utamanya adalah hybrid SARIMA-GRU dengan pola Zhang (2003): SARIMA menangkap pola
