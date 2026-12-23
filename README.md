@@ -62,26 +62,22 @@ penelitian, sehingga keduanya tidak dibuat oleh kode.
 Jalankan notebook dengan urutan ini: `sarima`, `gru`, `hybrid`, lalu `perbandingan`. Notebook
 `perbandingan` membaca hasil dari ketiga notebook sebelumnya, jadi harus dijalankan paling akhir.
 
-**Google Colab.** Susunan folder di Google Drive harus sama dengan repositori ini. Folder `data/` harus
-sejajar dengan folder notebook:
+**Google Colab (tanpa Google Drive).** Klik tautan di bawah ini. Sel pertama setiap notebook mengunduh
+repositori publik ini ke `/content` di Colab, sehingga data, cache model, dan hasil notebook lain langsung
+tersedia. Tidak perlu mengunggah file atau menghubungkan Google Drive.
 
-```
-MyDrive/
-└── skripsi_neso/
-    ├── data/
-    ├── sarima/
-    ├── gru/
-    ├── hybrid/
-    └── perbandingan/
-```
+| Notebook | Buka di Colab |
+|---|---|
+| SARIMA + Fourier | [SARIMA_Fourier_NESO.ipynb](https://colab.research.google.com/github/rifahannabilah11-art/skripsi-H081231067/blob/main/sarima/SARIMA_Fourier_NESO.ipynb) |
+| GRU tunggal | [GRU_NESO.ipynb](https://colab.research.google.com/github/rifahannabilah11-art/skripsi-H081231067/blob/main/gru/GRU_NESO.ipynb) |
+| Hybrid SARIMA-GRU dan analisis risiko | [Hybrid_SARIMA_GRU_NESO.ipynb](https://colab.research.google.com/github/rifahannabilah11-art/skripsi-H081231067/blob/main/hybrid/Hybrid_SARIMA_GRU_NESO.ipynb) |
+| Perbandingan dan uji Diebold-Mariano | [Perbandingan_Model_NESO.ipynb](https://colab.research.google.com/github/rifahannabilah11-art/skripsi-H081231067/blob/main/perbandingan/Perbandingan_Model_NESO.ipynb) |
 
-Buka notebook dengan Colab, lalu pilih *Runtime > Run all*. Sel kedua setiap notebook memasang versi pustaka
-yang dipakai dalam penelitian (sama dengan `requirements.txt`) melalui `%pip install`. Jika ada paket yang
-terpasang ulang, pilih *Runtime > Restart session*, lalu jalankan notebook dari awal; langkah ini cukup sekali.
-Peringatan pip tentang `google-colab` atau `numba` boleh diabaikan.
-
-Sel pertama juga meminta izin akses Google Drive. Jika folder `data/` tidak berada di tempat yang benar,
-sel pertama langsung menampilkan peringatan.
+Setelah notebook terbuka, pilih *Runtime > Run all*. Sel kedua memasang versi pustaka yang dipakai dalam
+penelitian (sama dengan `requirements.txt`) melalui `%pip install`. Jika ada paket yang terpasang ulang, pilih
+*Runtime > Restart session*, lalu jalankan notebook dari awal; langkah ini cukup sekali. Peringatan pip
+tentang `google-colab` atau `numba` boleh diabaikan. Hasil yang dibuat di Colab hilang ketika sesi Colab
+berakhir; hasil resmi penelitian tetap tersimpan di repositori ini.
 
 **Komputer sendiri.**
 
