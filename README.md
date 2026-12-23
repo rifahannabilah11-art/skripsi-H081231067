@@ -45,6 +45,18 @@ Setiap folder model berisi satu notebook dan satu folder `hasil_*` untuk tabel s
 `cache/` dan `model/` menyimpan model yang sudah dilatih. Dengan begitu, notebook GRU dan hybrid dapat
 dijalankan ulang dalam beberapa menit tanpa melatih ulang dari awal.
 
+Gambar yang dimuat di naskah skripsi dibuat oleh bagian terakhir notebook ("Gambar pada naskah skripsi")
+dan disimpan di subfolder `gambar_naskah/`:
+
+| Gambar naskah | Notebook | File |
+|---|---|---|
+| Gambar 6 sampai 10 | `sarima/` | `hasil_sarima/gambar_naskah/gambar_06_*.png` sampai `gambar_10_*.png` |
+| Gambar 11 sampai 14 | `hybrid/` | `hasil_hybrid/gambar_naskah/gambar_11_*.png` sampai `gambar_14_*.png` |
+| Gambar 15 dan 16 | `perbandingan/` | `hasil_perbandingan/gambar_naskah/gambar_15_*.png` dan `gambar_16_*.png` |
+
+Gambar 1 sampai 4 (arsitektur GRU) diambil dari Zhang et al. (2023), dan Gambar 5 adalah diagram alur
+penelitian, sehingga keduanya tidak dibuat oleh kode.
+
 ## Cara menjalankan
 
 Jalankan notebook dengan urutan ini: `sarima`, `gru`, `hybrid`, lalu `perbandingan`. Notebook
